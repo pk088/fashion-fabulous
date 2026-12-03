@@ -1,11 +1,11 @@
 {
   "files": {
-    "main.css": "/fashion-fabulous/static/css/main.badb44c4.css",
-    "main.js": "/fashion-fabulous/static/js/main.ec0898ba.js",
+    "main.css": "/fashion-fabulous/static/css/main.ce973274.css",
+    "main.js": "/fashion-fabulous/static/js/main.c9c8be00.js",
+    "static/media/hero_image.png": "/fashion-fabulous/static/media/hero_image.01fb85e774fac6e3f1fa.png",
     "static/media/banner_kids.png": "/fashion-fabulous/static/media/banner_kids.fff815a581793a7380fb.png",
     "static/media/banner_women.png": "/fashion-fabulous/static/media/banner_women.5a27fc4e4533e57e4676.png",
     "static/media/banner_mens.png": "/fashion-fabulous/static/media/banner_mens.eed7197157196f319b17.png",
-    "static/media/hero_image.png": "/fashion-fabulous/static/media/hero_image.09ff1c4114792a6143c2.png",
     "static/media/product_9.png": "/fashion-fabulous/static/media/product_9.c801212aa3bed83e7572.png",
     "static/media/exclusive_image.png": "/fashion-fabulous/static/media/exclusive_image.e8118f2149d9cb916980.png",
     "static/media/product_8.png": "/fashion-fabulous/static/media/product_8.2cf4747c23b5e634072c.png",
@@ -45,11 +45,11 @@
     "static/media/product_35.png": "/fashion-fabulous/static/media/product_35.073b8b5de77cfc979821.png",
     "static/media/hand_icon.png": "/fashion-fabulous/static/media/hand_icon.9c7487cecb600f30901b.png",
     "index.html": "/fashion-fabulous/index.html",
-    "main.badb44c4.css.map": "/fashion-fabulous/static/css/main.badb44c4.css.map",
-    "main.ec0898ba.js.map": "/fashion-fabulous/static/js/main.ec0898ba.js.map"
+    "main.ce973274.css.map": "/fashion-fabulous/static/css/main.ce973274.css.map",
+    "main.c9c8be00.js.map": "/fashion-fabulous/static/js/main.c9c8be00.js.map"
   },
   "entrypoints": [
-    "static/css/main.badb44c4.css",
-    "static/js/main.ec0898ba.js"
+    "static/css/main.ce973274.css",
+    "static/js/main.c9c8be00.js"
   ]
 }
