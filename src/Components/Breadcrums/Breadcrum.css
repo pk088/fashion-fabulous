@@ -1,10 +1,36 @@
-.breadcrum{
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    color: #5e5e5e;
-    font-size: 16px;
-    font-weight: 600;
-    margin: 60px 170px;
-    text-transform: capitalize;
+.breadcrum {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  color: #5e5e5e;
+  font-size: clamp(12px, 1.4vw, 16px);
+  font-weight: 600;
+  margin: clamp(24px, 5vw, 60px) clamp(16px, 9vw, 170px);
+  text-transform: capitalize;
+  animation: fadeUp 0.7s var(--ease) both;
+}
+
+.breadcrum img {
+  width: 14px;
+  opacity: 0.7;
+}
+
+.breadcrum span,
+.breadcrum a {
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.breadcrum span:hover,
+.breadcrum a:hover {
+  color: var(--brand);
+}
+
+/* The last crumb (current product) gets the brand colour */
+.breadcrum > :last-child {
+  background: var(--grad-brand);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }

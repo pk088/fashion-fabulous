@@ -1,17 +1,284 @@
-*{
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+/* ---------- Design tokens (used by every other CSS file) ---------- */
+:root {
+  --brand: #ff4141;
+  --brand-dark: #e0306f;
+  --violet: #8b3df0;
+  --ink: #171717;
+  --text: #454545;
+  --muted: #6b6b6b;
+  --line: #ebebeb;
+  --blush: #fde1ff;
+  --mint: #e1ffea;
+  --grad-brand: linear-gradient(135deg, #ff4141 0%, #e0306f 55%, #8b3df0 100%);
+  --grad-soft: linear-gradient(135deg, #fde1ff 0%, #ffe8ef 50%, #e1ffea 100%);
+  --shadow-sm: 0 4px 14px rgba(23, 23, 23, 0.06);
+  --shadow-md: 0 14px 34px rgba(23, 23, 23, 0.1);
+  --shadow-lg: 0 26px 60px rgba(139, 61, 240, 0.2);
+  --radius: 18px;
+  --ease: cubic-bezier(0.22, 0.9, 0.3, 1);
+  --page-x: clamp(16px, 9vw, 170px);
+
+  /* Transparent / glass theme */
+  --glass: rgba(255, 255, 255, 0.42);
+  --glass-strong: rgba(255, 255, 255, 0.68);
+  --glass-soft: rgba(255, 255, 255, 0.25);
+  --glass-border: rgba(255, 255, 255, 0.75);
+  --glass-blur: blur(18px) saturate(170%);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
   margin: 0;
 }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
 body {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  color: var(--ink);
+  background: #fdf4ff;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  font-family: 'poppins';
+  overflow-x: hidden;
+  animation: fadeIn 0.6s ease both;
+}
+
+/* Fixed, colourful backdrop that every transparent section sits on */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(900px 600px at 8% 6%, rgba(255, 143, 177, 0.45), transparent 60%),
+    radial-gradient(800px 600px at 92% 14%, rgba(183, 156, 255, 0.45), transparent 60%),
+    radial-gradient(900px 700px at 50% 100%, rgba(150, 240, 190, 0.38), transparent 60%),
+    linear-gradient(135deg, #fdf4ff, #fff1f6 50%, #effff5);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+button,
+input {
+  font-family: inherit;
 }
 
 code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace;
+}
+
+::selection {
+  background: var(--brand);
+  color: #fff;
+}
+
+/* Slim branded scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--grad-brand);
+  border-radius: 10px;
+}
+
+/* ---------- Shared keyframes ---------- */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-14px); }
+}
+@keyframes gradientShift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+@keyframes popIn {
+  from { opacity: 0; transform: scaleX(0); }
+  to   { opacity: 1; transform: scaleX(1); }
+}
+@keyframes pop {
+  0%   { transform: scale(0.4); }
+  60%  { transform: scale(1.25); }
+  100% { transform: scale(1); }
+}
+@keyframes wave {
+  0%, 60%, 100% { transform: rotate(0); }
+  10%, 30%      { transform: rotate(14deg); }
+  20%, 40%      { transform: rotate(-8deg); }
+  50%           { transform: rotate(10deg); }
+}
+@keyframes shine {
+  from { transform: translateX(-120%) skewX(-20deg); }
+  to   { transform: translateX(260%) skewX(-20deg); }
+}
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-12px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes revealUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ---------- Scroll reveal (no JS, modern browsers only) ---------- */
+@supports (animation-timeline: view()) {
+  .new-collections,
+  .popular,
+  .offers,
+  .newsletter,
+  .relatedproducts,
+  .descriptionbox,
+  .cartitems-down,
+  .footer {
+    animation: revealUp linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 25%;
+  }
+}
+
+/* =====================================================
+   TRANSPARENT / GLASS THEME
+   "body .x" beats the single-class rules in component CSS
+   ===================================================== */
+
+/* Full-bleed sections: let the page backdrop show through */
+body .hero,
+body .loginsignup,
+body .footer {
+  background: transparent;
+  animation: none;
+}
+body .footer {
+  animation: revealUp linear both;
+  animation-timeline: view();
+  animation-range: entry 0% entry 25%;
+}
+body .footer::before {
+  opacity: 0.9;
+}
+
+/* Frosted navbar */
+body .navbar {
+  background: var(--glass);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border-bottom: 1px solid var(--glass-border);
+}
+@media (max-width: 600px) {
+  body .nav-menu {
+    background: var(--glass-strong);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--glass-border);
+  }
+}
+
+/* Glass panels */
+body .offers,
+body .newsletter,
+body .item,
+body .cartitems-total,
+body .descriptionbox-description,
+body .loginsignup-container {
+  background: var(--glass);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 18px 50px rgba(139, 61, 240, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+/* Product cards: slightly lighter so photos stay the star */
+body .item {
+  background: var(--glass-soft);
+}
+body .item:hover {
+  background: var(--glass);
+  box-shadow: 0 26px 60px rgba(139, 61, 240, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+/* Inputs and small controls */
+body .newsletter div,
+body .loginsignup-fields input,
+body .cartitem-promobox,
+body .cartitems-quantity,
+body .shopcategory-sort,
+body .productdisplay-right-sizes div,
+body .footer-icons-container {
+  background: var(--glass-strong);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-color: var(--glass-border);
+}
+
+/* Description tabs */
+body .descriptionbox-nav-box {
+  background: var(--glass);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-color: var(--glass-border);
+}
+body .descriptionbox-nav-box.fade {
+  background: var(--glass-soft);
+}
+
+/* Load-more pill */
+body .shopcategory-loadmore {
+  background: var(--glass-strong);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--glass-border);
+}
+
+/* Soft gradient lines in the cart */
+body .cartitems hr {
+  background: linear-gradient(90deg, transparent, rgba(139, 61, 240, 0.25), transparent);
+}
+
+/* Browsers without backdrop-filter get a more opaque fallback */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  body .navbar,
+  body .offers,
+  body .newsletter,
+  body .item,
+  body .cartitems-total,
+  body .descriptionbox-description,
+  body .loginsignup-container {
+    background: rgba(255, 255, 255, 0.85);
+  }
+}
+
+/* ---------- Respect users who prefer less motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
 }

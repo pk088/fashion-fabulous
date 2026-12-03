@@ -1,34 +1,78 @@
 .productdisplay {
   display: flex;
-  margin: 0 170px;
+  gap: clamp(24px, 4vw, 70px);
+  margin: 0 clamp(16px, 9vw, 170px);
 }
 
 .productdisplay-left {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 720px;
   display: flex;
   gap: 17px;
+  animation: fadeUp 0.8s var(--ease) both;
 }
+
 .productdisplay-img-list {
   display: flex;
   flex-direction: column;
   gap: 16px;
+  width: clamp(70px, 10vw, 130px);
+  flex-shrink: 0;
 }
+
 .productdisplay-img-list img {
-  height: 163px;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1.2;
+  object-fit: cover;
+  border-radius: 12px;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: transform 0.4s var(--ease), border-color 0.3s ease, box-shadow 0.4s ease;
 }
+.productdisplay-img-list img:hover {
+  transform: scale(1.05);
+  border-color: var(--brand);
+  box-shadow: var(--shadow-md);
+}
+
+.productdisplay-img {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-md);
+}
+
 .productdisplay-main-img {
-  width: 586px;
-  height: 700px;
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 586 / 700;
+  object-fit: cover;
+  transition: transform 0.9s var(--ease);
 }
+.productdisplay-img:hover .productdisplay-main-img {
+  transform: scale(1.06);
+}
+
 .productdisplay-right {
-  margin: 0px 70px;
+  flex: 1 1 0;
+  min-width: 0;
+  margin: 0;
   display: flex;
   flex-direction: column;
+  animation: fadeUp 0.8s var(--ease) 0.15s both;
 }
+
 .productdisplay-right h1 {
   color: #3d3d3d;
-  font-size: 40px;
+  font-size: clamp(24px, 3vw, 40px);
   font-weight: 700;
+  line-height: 1.2;
 }
+
 .productdisplay-right-star {
   display: flex;
   align-items: center;
@@ -38,53 +82,154 @@
   font-size: 16px;
 }
 
-.productdisplay-right-prices{
-    display: flex;
-    margin: 40px 0px;
-    gap: 30px;
-    font-size: 24px;
-    font-weight: 700;
+.productdisplay-right-prices {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: clamp(22px, 3vw, 40px) 0;
+  gap: 24px;
+  font-size: clamp(20px, 2.2vw, 28px);
+  font-weight: 700;
 }
-.productdisplay-right-price-old{
-    color: #818181;
-    text-decoration: line-through;
+
+.productdisplay-right-price-old {
+  color: #818181;
+  text-decoration: line-through;
 }
-.productdisplay-right-price-new{
-    color: #ff4141;
+
+.productdisplay-right-price-new {
+  color: var(--brand);
 }
-.productdisplay-right-size h1{
-    margin-top: 55px;
-    color: #656565;
-    font-size: 20px;
-    font-weight: 600;
+
+.productdisplay-right-description {
+  color: #5a5a5a;
+  line-height: 1.8;
 }
-.productdisplay-right-sizes{
-    display: flex;
-    margin: 30px 0;
-    gap: 20px; 
+
+.productdisplay-right-size h1 {
+  margin-top: clamp(28px, 4vw, 55px);
+  color: #656565;
+  font-size: 20px;
+  font-weight: 600;
 }
-.productdisplay-right-sizes div{
-    padding: 18px;
-    background: #fbfbfb;
-    border: 1px solid #ebebeb;
-    border-radius: 3px;
-    cursor: pointer;
+
+.productdisplay-right-sizes {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 24px 0;
+  gap: 14px;
 }
-.productdisplay-right button{
-    padding: 20px 40px;
-    width: 200px;
-    font-size: 16px;
-    font-weight: 600;
-    color: white;
-    background: #ff4141;
-    margin-bottom: 40px;
-    border: none;
-    outline: none;
-    cursor: pointer;
+
+.productdisplay-right-sizes div {
+  min-width: 52px;
+  text-align: center;
+  padding: 14px 18px;
+  background: #fbfbfb;
+  border: 1px solid #ebebeb;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: transform 0.3s var(--ease), border-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
 }
-.productdisplay-right-category{
-    margin-top: 10px;
+
+.productdisplay-right-sizes div:hover {
+  transform: translateY(-4px);
+  border-color: var(--brand);
+  color: var(--brand);
+  background: #fff;
+  box-shadow: 0 8px 18px rgba(255, 65, 65, 0.18);
 }
-.productdisplay-right-category span{
-    font-weight: 600;
+
+.productdisplay-right button {
+  position: relative;
+  overflow: hidden;
+  padding: 20px 40px;
+  width: min(100%, 240px);
+  font-size: 16px;
+  font-weight: 600;
+  color: white;
+  background: var(--grad-brand);
+  background-size: 160% 160%;
+  margin-bottom: 40px;
+  border: none;
+  outline: none;
+  border-radius: 12px;
+  cursor: pointer;
+  box-shadow: 0 14px 30px rgba(224, 48, 111, 0.35);
+  transition: transform 0.4s var(--ease), box-shadow 0.4s ease, background-position 0.6s ease;
+}
+
+.productdisplay-right button::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  transform: translateX(-120%) skewX(-20deg);
+}
+.productdisplay-right button:hover {
+  transform: translateY(-4px);
+  background-position: 100% 0;
+  box-shadow: 0 20px 40px rgba(139, 61, 240, 0.4);
+}
+.productdisplay-right button:hover::after {
+  animation: shine 0.9s ease;
+}
+.productdisplay-right button:active {
+  transform: scale(0.97);
+}
+
+.productdisplay-right-category {
+  margin-top: 10px;
+  color: #5a5a5a;
+}
+
+.productdisplay-right-category span {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* Tablets / small laptops: stack image above details */
+@media (max-width: 1000px) {
+  .productdisplay {
+    flex-direction: column;
+  }
+  .productdisplay-left {
+    max-width: 640px;
+    width: 100%;
+    margin: 0 auto;
+  }
+  .productdisplay-right button {
+    width: 100%;
+    max-width: 320px;
+  }
+}
+
+/* Phones: thumbnails go in a row under the main image */
+@media (max-width: 600px) {
+  .productdisplay-left {
+    flex-direction: column-reverse;
+    gap: 14px;
+  }
+  .productdisplay-img-list {
+    flex-direction: row;
+    width: 100%;
+    gap: 10px;
+  }
+  .productdisplay-img-list img {
+    flex: 1;
+    min-width: 0;
+    aspect-ratio: 1 / 1;
+  }
+  .productdisplay-right-sizes {
+    gap: 10px;
+  }
+  .productdisplay-right-sizes div {
+    padding: 12px 16px;
+  }
+  .productdisplay-right button {
+    max-width: 100%;
+  }
 }

@@ -8,17 +8,17 @@ const Hero = () => {
   return (
     <div className="hero">
       <div className="hero-left">
-        <h2>New Arrivals Only</h2>
+        <h2>Season Drop 2026</h2>
         <div>
           <div className="hero-hand-icon">
-            <p>New</p>
+            <p>Hey You</p>
             <img src={hand_icon} alt="" />
           </div>
-          <p>Collections</p>
-          <p>for Everyone</p>
+          <p>Wear Story</p>
+          <p>Define Style</p>
         </div>
         <div className="hero-latest-btn">
-          <div>Latest Collection</div>
+          <div>Shop the Drop</div>
           <img src={arrow_icon} alt="" />
         </div>
       </div>
